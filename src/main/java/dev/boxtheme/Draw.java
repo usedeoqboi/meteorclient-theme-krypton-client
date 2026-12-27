@@ -29,7 +29,7 @@ final class Draw {
 
     // Rainbow styles cycle their hue; offset staggers it down a window.
     static Color accent(Style s, double offset) {
-        if (!s.name().equals("Rainbow") && !s.name().equals("Chroma")) return s.accent();
+        if (!s.rainbow()) return s.accent();
         int rgb = java.awt.Color.HSBtoRGB((float) ((time() * 0.15 + offset * 0.0015) % 1.0), 0.65f, 1f);
         return new Color((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, 255);
     }
@@ -38,9 +38,13 @@ final class Draw {
         return new Color(c.r, c.g, c.b, (int) (255 * Math.clamp(a, 0, 1)));
     }
 
+    static boolean light(Color c) {
+        return c.r * 0.299 + c.g * 0.587 + c.b * 0.114 > 150;
+    }
+
     static double ease(double current, double target, double delta) {
         if (current < 0) return target;
-        return current + (target - current) * Math.min(1, delta * 14);
+        return current + (target - current) * (1 - Math.exp(-delta * 14));
     }
 
     static Color mix(Color a, Color b, double t) {
@@ -58,6 +62,6 @@ final class Draw {
         double d = h - inset * 2;
         double stretch = d * 0.45 * Math.sin(Math.PI * Math.clamp(t, 0, 1));
         double left = x + inset + (w - d - inset * 2 - stretch) * t;
-        round(r, left, y + inset, d + stretch, d, d / 2, new Color(240, 242, 248, 255));
+        round(r, left, y + inset, d + stretch, d, d / 2, mix(new Color(240, 242, 248, 255), light(accent) ? new Color(30, 30, 40, 255) : new Color(240, 242, 248, 255), t));
     }
 }

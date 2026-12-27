@@ -54,6 +54,7 @@ public class BoxModule extends WMeteorModule {
         double slide = theme.scale(4) * hover;
         Color text = theme.textColor();
         if (style.mode() == Style.Mode.TEXT) text = Draw.mix(text, accent, on);
+        if (style.mode() == Style.Mode.FILL && Draw.light(accent)) text = Draw.mix(text, new Color(20, 20, 28, 255), on);
         renderer.text(label, x + pad + gap * 2 + slide, y + pad, text, false);
 
         if (style.mode() == Style.Mode.PILL) {
