@@ -6,7 +6,7 @@ import meteordevelopment.meteorclient.gui.widgets.containers.WWindow;
 
 public class BoxWindow extends WWindow {
     public BoxWindow(WWidget icon, String title) {
-        super(icon, title);
+        super(icon, title.toUpperCase());
     }
 
     @Override
@@ -24,11 +24,6 @@ public class BoxWindow extends WWindow {
     private class Header extends WHeader {
         Header(WWidget icon) {
             super(icon);
-        }
-
-        @Override
-        public void init() {
-            add(theme.label(title.toUpperCase(), true)).expandCellX().center().pad(4);
         }
 
         @Override
