@@ -1,0 +1,12 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.17.21' }
+
+version = '1.0.0'
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.2'
+    implementation 'net.fabricmc:fabric-loader:0.19.3'
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
